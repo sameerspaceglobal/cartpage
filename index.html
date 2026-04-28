@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<title>Your Bag — SPACE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{overflow-x:hidden;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#fff;color:#0a0a0f;min-height:100dvh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+:root{
+  --navy:#021688;--navy-hover:#011270;--orange:#ff7200;
+  --ink:#0a0a0f;--mid:#4a4a5e;--pale:#9090a8;--rule:#ebebf0;
+  --surf:#f8f8fa;--card:#fff;--green:#059669;--red:#e53e3e;
+  --font:'Plus Jakarta Sans',sans-serif;
+}
+a{text-decoration:none;color:inherit}
+.ms{font-variation-settings:'FILL' 0,'wght' 300,'GRAD' 0,'opsz' 24;user-select:none;vertical-align:middle}
+
+/* ─── HEADER ─── */
+header{
+  position:sticky;top:0;z-index:200;
+  background:var(--navy);height:56px;
+  display:grid;grid-template-columns:auto 1fr auto;align-items:center;
+  padding:0 24px;border-bottom:1px solid rgba(255,255,255,.08);
+}
+.logo{font-size:1.1rem;font-weight:800;color:#fff;letter-spacing:.06em}
+.dnav{display:none;align-items:center;justify-content:center;gap:32px}
+.dnav a{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.65);transition:color .2s}
+.dnav a:hover{color:#fff}
+.hicons{display:flex;align-items:center;gap:8px;justify-content:flex-end}
+.hi{background:none;border:none;cursor:pointer;color:#fff;display:flex;align-items:center;padding:6px;border-radius:6px;opacity:.8;transition:opacity .18s;position:relative}
+.hi:hover{opacity:1}
+.hbadge{position:absolute;top:0;right:0;width:14px;height:14px;background:var(--orange);border-radius:50%;font-size:8px;font-weight:800;color:#fff;display:flex;align-items:center;justify-content:center}
+.hmenu{display:flex}
+@media(min-width:768px){header{padding:0 40px}.dnav{display:flex}.hmenu{display:none!important}}
+@media(min-width:1024px){header{padding:0 60px}}
+.mob-drawer{display:none;position:fixed;inset:56px 0 0;z-index:190;background:var(--navy);flex-direction:column;padding:20px 24px}
+.mob-drawer.open{display:flex}
+.mob-link{display:block;padding:14px 0;font-size:.88rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8);border-bottom:1px solid rgba(255,255,255,.07)}
+
+/* ─── PAGE ─── */
+.page{max-width:1060px;margin:0 auto;padding:40px 20px 100px;display:grid;grid-template-columns:1fr;gap:32px}
+@media(min-width:820px){.page{grid-template-columns:1fr 340px;gap:40px;padding:48px 32px 80px;align-items:start}}
+@media(min-width:1024px){.page{grid-template-columns:1fr 360px;gap:48px;padding:56px 40px 80px}}
+
+/* ─── PAGE TITLE ─── */
+.pg-title{
+  display:flex;align-items:baseline;justify-content:space-between;
+  margin-bottom:28px;gap:12px;
+}
+.pg-h{font-size:1.6rem;font-weight:800;color:var(--ink);letter-spacing:-.03em;line-height:1}
+.pg-count{font-size:.75rem;font-weight:600;color:var(--pale);letter-spacing:.02em}
+.pg-clear{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--pale);border:none;background:none;cursor:pointer;font-family:var(--font);padding:4px 0;transition:color .18s}
+.pg-clear:hover{color:var(--red)}
+
+/* ─── CART ITEMS ─── */
+.items-col{}
+.cart-item{
+  display:grid;grid-template-columns:80px 1fr;gap:16px;
+  padding:16px;border-radius:12px;
+  background:#fff;border:1.5px solid var(--rule);
+  position:relative;transition:opacity .2s,border-color .18s;
+  margin-bottom:10px;
+}
+.cart-item:last-child{margin-bottom:0}
+.cart-item:hover{border-color:#c0c0d0}
+
+.item-img{
+  width:80px;height:80px;border-radius:10px;
+  background:var(--surf);overflow:hidden;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+}
+.item-img img{width:100%;height:100%;object-fit:contain;padding:6px}
+
+.item-body{display:flex;flex-direction:column;gap:0;min-width:0}
+.item-brand{font-size:.58rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pale);margin-bottom:3px}
+.item-name{font-size:.88rem;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item-meta{font-size:.68rem;color:var(--pale);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.meta-dot{width:8px;height:8px;border-radius:50%;border:1px solid rgba(0,0,0,.12);flex-shrink:0}
+.item-foot{display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* Qty */
+.qty{display:flex;align-items:center;gap:0;height:30px;border-radius:8px;border:1px solid var(--rule);overflow:hidden;background:#fff}
+.qbtn{width:30px;height:30px;border:none;background:transparent;cursor:pointer;font-size:.9rem;font-weight:700;color:var(--mid);transition:background .15s;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font)}
+.qbtn:hover{background:var(--surf)}
+.qdiv{width:1px;height:16px;background:var(--rule)}
+.qnum{min-width:28px;text-align:center;font-size:.76rem;font-weight:700;color:var(--ink)}
+.item-price{font-size:.92rem;font-weight:800;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.item-price-orig{font-size:.7rem;color:var(--pale);text-decoration:line-through;margin-right:3px}
+
+/* Remove */
+.item-rm{
+  position:absolute;top:12px;right:10px;
+  width:24px;height:24px;border-radius:50%;border:none;background:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  color:var(--rule);transition:color .18s;padding:0;
+}
+.item-rm:hover{color:var(--red)}
+.item-rm .ms{font-size:16px}
+.cart-item:first-child .item-rm{top:0}
+
+/* ─── EMPTY STATE ─── */
+.empty{padding:60px 0;text-align:center;display:none}
+.empty.show{display:block}
+.empty-ico{font-size:2.5rem;margin-bottom:12px;opacity:.2}
+.empty-t{font-size:.88rem;font-weight:700;color:var(--mid);margin-bottom:6px;letter-spacing:-.01em}
+.empty-s{font-size:.76rem;color:var(--pale);margin-bottom:20px;line-height:1.6}
+.empty-link{display:inline-flex;align-items:center;gap:6px;padding:10px 20px;border-radius:8px;background:var(--navy);color:#fff;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+
+/* ─── ORDER SUMMARY ─── */
+@media(min-width:820px){.sum-col{position:sticky;top:72px}}
+.sum-wrap{background:var(--surf);border-radius:16px;overflow:hidden}
+.sum-hd{padding:20px 22px 16px;border-bottom:1px solid var(--rule)}
+.sum-hd-t{font-size:.65rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--pale)}
+.sum-body{padding:18px 22px}
+
+.sum-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px}
+.sum-row:last-child{margin-bottom:0}
+.sr-l{font-size:.78rem;color:var(--mid)}
+.sr-r{font-size:.78rem;font-weight:700;color:var(--ink)}
+.sr-r.free{color:var(--green)}
+.sr-r.disc{color:var(--orange)}
+.sum-sep{height:1px;background:var(--rule);margin:14px 0}
+.total-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:3px}
+.tr-l{font-size:.82rem;font-weight:800;color:var(--ink)}
+.tr-r{font-size:1.15rem;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+.vat-hint{font-size:.62rem;color:var(--pale);text-align:right;margin-bottom:16px}
+
+/* ─── PROMO ─── */
+.promo-section{padding:0 22px 18px}
+.promo-lbl{font-size:.6rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--pale);margin-bottom:7px;display:block}
+.promo-wrap{display:flex;gap:6px;background:#fff;border:1.5px solid var(--rule);border-radius:10px;padding:4px 4px 4px 12px;transition:border-color .2s}
+.promo-wrap:focus-within{border-color:var(--navy)}
+.promo-wrap.ok{border-color:var(--green)}
+.promo-in{flex:1;border:none;outline:none;font-family:var(--font);font-size:.82rem;font-weight:600;color:var(--ink);background:transparent;letter-spacing:.04em;text-transform:uppercase;min-width:0}
+.promo-in::placeholder{text-transform:none;font-weight:400;letter-spacing:0;color:var(--pale);font-size:.78rem}
+.promo-btn{height:32px;padding:0 14px;border-radius:7px;border:none;background:var(--navy);color:#fff;font-family:var(--font);font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:background .18s;flex-shrink:0}
+.promo-btn:hover{background:var(--navy-hover)}
+.promo-btn.applied{background:var(--green)}
+.promo-msg{display:none;align-items:center;gap:5px;margin-top:7px;font-size:.68rem}
+.promo-msg.show{display:flex}
+.promo-msg.ok{color:var(--green)}
+.promo-msg.err{color:var(--red)}
+.promo-msg .ms{font-size:13px}
+
+/* ─── CHECKOUT BTN ─── */
+.checkout-wrap{padding:0 22px 22px;display:flex;flex-direction:column;gap:10px}
+.btn-co{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:14px;border-radius:10px;
+  background:var(--navy);color:#fff;border:none;
+  font-family:var(--font);font-size:.8rem;font-weight:800;letter-spacing:.04em;
+  cursor:pointer;transition:background .2s;text-decoration:none;
+}
+.btn-co:hover{background:var(--navy-hover)}
+.btn-co .ms{font-size:16px}
+.secure-txt{display:flex;align-items:center;justify-content:center;gap:5px;font-size:.62rem;color:var(--pale)}
+.secure-txt .ms{font-size:12px;color:var(--green);font-variation-settings:'FILL' 1,'wght' 400,'GRAD' 0,'opsz' 20}
+
+/* ─── STICKY MOBILE FOOTER ─── */
+.mob-foot{
+  display:none;position:fixed;bottom:0;left:0;right:0;z-index:150;
+  background:#fff;border-top:1px solid var(--rule);
+  padding:12px 20px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  flex-direction:column;gap:8px;
+}
+@media(max-width:819px){.mob-foot{display:flex}}
+.mob-row{display:flex;justify-content:space-between;align-items:baseline}
+.mob-lbl{font-size:.65rem;color:var(--pale);font-weight:500}
+.mob-total{font-size:.95rem;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:480px){
+  .page{padding:24px 16px 100px}
+  .pg-h{font-size:1.3rem}
+  .cart-item{grid-template-columns:68px 1fr;gap:14px;padding:18px 0}
+  .item-img{width:68px;height:68px}
+  .item-name{font-size:.82rem}
+  .promo-section{padding:0 16px 14px}
+  .checkout-wrap{padding:0 16px 18px}
+  .sum-hd{padding:16px 16px 12px}
+  .sum-body{padding:14px 16px}
+  input,select{font-size:16px!important}
+}
+@media(max-width:320px){
+  .cart-item{grid-template-columns:58px 1fr;gap:10px}
+  .item-img{width:58px;height:58px}
+  .page{padding:18px 12px 100px}
+}
+@media(min-width:820px) and (max-width:1023px){
+  .page{padding:40px 28px 80px}
+}
+@media(hover:none){
+  .qbtn{min-width:40px;min-height:40px}
+  .btn-co{min-height:52px}
+  .promo-btn{min-height:40px}
+}
+html,body{max-width:100%;overflow-x:hidden}
+.items-col,.sum-col,.cart-item,.item-body,.item-name{overflow-x:hidden;min-width:0}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div style="display:flex;align-items:center"><a href="space-homepage.html" class="logo">SPACE</a></div>
+  <nav class="dnav">
+    <a href="space-category-powerbank.html">Screen Protectors</a>
+    <a href="space-category-powerbank.html">Cases</a>
+    <a href="space-category-powerbank.html">Power</a>
+    <a href="space-category-powerbank.html">Accessories</a>
+  </nav>
+  <div class="hicons">
+    <button class="hi"><span class="material-symbols-outlined ms" style="font-size:20px">search</span></button>
+    <button class="hi"><span class="material-symbols-outlined ms" style="font-size:20px">person</span></button>
+    <a href="space-cart.html" class="hi" style="position:relative">
+      <span class="material-symbols-outlined ms" style="font-size:20px">shopping_bag</span>
+      <div class="hbadge" id="cart-badge">3</div>
+    </a>
+    <button class="hi hmenu" onclick="document.getElementById('mdrawer').classList.toggle('open')">
+      <span class="material-symbols-outlined ms" style="font-size:20px">menu</span>
+    </button>
+  </div>
+</header>
+<div id="mdrawer" class="mob-drawer">
+  <a href="space-category-powerbank.html" class="mob-link">Screen Protectors</a>
+  <a href="space-category-powerbank.html" class="mob-link">Cases</a>
+  <a href="space-category-powerbank.html" class="mob-link">Power</a>
+  <a href="space-category-powerbank.html" class="mob-link">Accessories</a>
+</div>
+
+<!-- PAGE -->
+<div class="page">
+
+  <!-- LEFT: CART ITEMS -->
+  <div class="items-col">
+
+    <div class="pg-title">
+      <div>
+        <div class="pg-h">Your Bag</div>
+        <div class="pg-count" id="pg-count">3 items</div>
+      </div>
+      <button class="pg-clear" onclick="clearAll()">Clear all</button>
+    </div>
+
+    <div id="cartItems">
+
+      <!-- Item 1 -->
+      <div class="cart-item" id="ci-1">
+        <div class="item-img">
+          <img src="https://www.space.ae/web/image/product.image/15011/image_1024/IP163Q22M-1.png?unique=9459f9b" alt="Q.Pass2"/>
+        </div>
+        <div class="item-body">
+          <div class="item-brand">MOMAX</div>
+          <div class="item-name">1-Power Q.Pass2 10,000mAh Qi2 25W Magnetic Wireless Power Bank</div>
+          <div class="item-meta">
+            <div class="meta-dot" style="background:#1a1a1a"></div>
+            Black · <span style="font-family:monospace;font-size:.64rem">IP163Q22M</span>
+          </div>
+          <div class="item-foot">
+            <div class="qty" id="qty-wrap-1">
+              <button class="qbtn" onclick="chQty(1,-1)">−</button>
+              <div class="qdiv"></div>
+              <div class="qnum" id="qn-1">1</div>
+              <div class="qdiv"></div>
+              <button class="qbtn" onclick="chQty(1,1)">+</button>
+            </div>
+            <div>
+              <span class="item-price-orig">AED 199.00</span>
+              <span class="item-price" id="pr-1">AED 159.00</span>
+            </div>
+          </div>
+        </div>
+        <button class="item-rm" onclick="removeItem(1)"><span class="material-symbols-outlined ms">close</span></button>
+      </div>
+
+      <!-- Item 2 -->
+      <div class="cart-item" id="ci-2">
+        <div class="item-img">
+          <img src="https://www.space.ae/web/image/product.template/2185/image_1920" alt="Q.Pass"/>
+        </div>
+        <div class="item-body">
+          <div class="item-brand">MOMAX</div>
+          <div class="item-name">1-Power Q.Pass 5,000mAh Qi2 Magnetic Wireless Power Bank</div>
+          <div class="item-meta">
+            <div class="meta-dot" style="background:#1a1a1a"></div>
+            Black · <span style="font-family:monospace;font-size:.64rem">IP181Q22M</span>
+          </div>
+          <div class="item-foot">
+            <div class="qty" id="qty-wrap-2">
+              <button class="qbtn" onclick="chQty(2,-1)">−</button>
+              <div class="qdiv"></div>
+              <div class="qnum" id="qn-2">1</div>
+              <div class="qdiv"></div>
+              <button class="qbtn" onclick="chQty(2,1)">+</button>
+            </div>
+            <span class="item-price" id="pr-2">AED 119.00</span>
+          </div>
+        </div>
+        <button class="item-rm" onclick="removeItem(2)"><span class="material-symbols-outlined ms">close</span></button>
+      </div>
+
+      <!-- Item 3 -->
+      <div class="cart-item" id="ci-3">
+        <div class="item-img">
+          <img src="https://www.space.ae/web/image/product.template/2050/image_1920" alt="AmazingThing Case"/>
+        </div>
+        <div class="item-body">
+          <div class="item-brand">AmazingThing</div>
+          <div class="item-name">Titan Pro Drop Proof Case — iPhone 16 Pro Max</div>
+          <div class="item-meta">
+            <div class="meta-dot" style="background:#e8e8e8;border:1px solid #ccc"></div>
+            Clear · <span style="font-family:monospace;font-size:.64rem">IP16PMTPRO</span>
+          </div>
+          <div class="item-foot">
+            <div class="qty" id="qty-wrap-3">
+              <button class="qbtn" onclick="chQty(3,-1)">−</button>
+              <div class="qdiv"></div>
+              <div class="qnum" id="qn-3">1</div>
+              <div class="qdiv"></div>
+              <button class="qbtn" onclick="chQty(3,1)">+</button>
+            </div>
+            <span class="item-price" id="pr-3">AED 65.00</span>
+          </div>
+        </div>
+        <button class="item-rm" onclick="removeItem(3)"><span class="material-symbols-outlined ms">close</span></button>
+      </div>
+
+    </div><!-- /cartItems -->
+
+    <!-- Empty state -->
+    <div class="empty" id="emptyState">
+      <div class="empty-ico">
+        <span class="material-symbols-outlined" style="font-size:3rem;color:var(--pale)">shopping_bag</span>
+      </div>
+      <div class="empty-t">Your cart is empty</div>
+      <p class="empty-s">Browse our collection of premium tech accessories.</p>
+      <a href="space-category-powerbank.html" class="empty-link">Continue Shopping</a>
+    </div>
+
+  </div><!-- /items-col -->
+
+  <!-- RIGHT: ORDER SUMMARY -->
+  <div class="sum-col">
+    <div class="sum-wrap">
+
+      <div class="sum-hd">
+        <div class="sum-hd-t">Order Summary</div>
+      </div>
+
+      <div class="sum-body">
+        <div class="sum-row">
+          <span class="sr-l" id="sub-lbl">Subtotal (3 items)</span>
+          <span class="sr-r" id="sub-val">AED 343.00</span>
+        </div>
+        <div class="sum-row">
+          <span class="sr-l">Delivery</span>
+          <span class="sr-r free">Free</span>
+        </div>
+        <div class="sum-row" id="disc-row" style="display:none">
+          <span class="sr-l">Promo</span>
+          <span class="sr-r disc" id="disc-val"></span>
+        </div>
+        <div class="sum-row">
+          <span class="sr-l">VAT (5%)</span>
+          <span class="sr-r" id="vat-val">AED 17.15</span>
+        </div>
+        <div class="sum-sep"></div>
+        <div class="total-row">
+          <span class="tr-l">Total</span>
+          <span class="tr-r" id="tot-val">AED 360.15</span>
+        </div>
+        <div class="vat-hint">Inclusive of 5% VAT</div>
+      </div>
+
+      <!-- PROMO -->
+      <div class="promo-section">
+        <span class="promo-lbl">Promo Code</span>
+        <div class="promo-wrap" id="promoBox">
+          <input class="promo-in" id="promoIn" type="text" placeholder="Enter code" maxlength="20" onkeydown="if(event.key==='Enter')applyPromo()"/>
+          <button class="promo-btn" id="promoBtn" onclick="applyPromo()">Apply</button>
+        </div>
+        <div class="promo-msg" id="promoMsg">
+          <span class="material-symbols-outlined ms" id="promoIco"></span>
+          <span id="promoTxt"></span>
+        </div>
+      </div>
+
+      <!-- CHECKOUT -->
+      <div class="checkout-wrap">
+        <a href="space-checkout-start.html" class="btn-co">
+          <span class="material-symbols-outlined ms" style="font-size:16px">lock</span>
+          Proceed to Checkout
+        </a>
+        <div class="secure-txt">
+          <span class="material-symbols-outlined ms">lock</span>
+          Secure &amp; encrypted checkout
+        </div>
+      </div>
+
+    </div><!-- /sum-wrap -->
+  </div><!-- /sum-col -->
+
+</div><!-- /page -->
+
+<!-- MOBILE STICKY FOOTER -->
+<div class="mob-foot">
+  <div class="mob-row">
+    <span class="mob-lbl">Total incl. VAT</span>
+    <span class="mob-total" id="mob-tot">AED 360.15</span>
+  </div>
+  <a href="space-checkout-start.html" class="btn-co" style="font-size:.78rem;padding:12px">
+    <span class="material-symbols-outlined ms" style="font-size:15px">lock</span>
+    Checkout · AED <span id="mob-inline">360.15</span>
+  </a>
+</div>
+
+<script>
+const DATA = {
+  1: { up: 159, qty: 1 },
+  2: { up: 119, qty: 1 },
+  3: { up: 65,  qty: 1 },
+};
+let promo = 0;
+
+function fmt(n){ return n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g,',') }
+function $(id){ return document.getElementById(id) }
+function setT(id,v){ const e=$(id); if(e) e.textContent=v }
+
+function recalc(){
+  let sub=0, cnt=0;
+  Object.entries(DATA).forEach(([id,d])=>{
+    if(d.removed) return;
+    sub += d.up * d.qty;
+    cnt += d.qty;
+    setT('pr-'+id, 'AED '+fmt(d.up*d.qty));
+    setT('qn-'+id, d.qty);
+  });
+  const disc = Math.min(promo, sub);
+  const base = sub - disc;
+  const vat  = base * 0.05;
+  const tot  = base + vat;
+
+  setT('sub-lbl', `Subtotal (${cnt} item${cnt!==1?'s':''})`);
+  setT('sub-val', 'AED '+fmt(sub));
+  setT('vat-val', 'AED '+fmt(vat));
+  setT('tot-val', 'AED '+fmt(tot));
+  setT('mob-tot', 'AED '+fmt(tot));
+  setT('mob-inline', fmt(tot));
+  setT('pg-count', cnt+' item'+(cnt!==1?'s':''));
+  $('cart-badge').textContent = cnt;
+
+  const discRow = $('disc-row');
+  if(promo>0){ discRow.style.display='flex'; setT('disc-val','−AED '+fmt(disc)); }
+  else{ discRow.style.display='none'; }
+
+  const alive = Object.values(DATA).filter(d=>!d.removed).length;
+  $('emptyState').style.display = alive===0 ? 'block' : 'none';
+  $('cartItems').style.display  = alive===0 ? 'none' : '';
+}
+
+function chQty(id, delta){
+  if(!DATA[id]||DATA[id].removed) return;
+  DATA[id].qty = Math.max(1, DATA[id].qty + delta);
+  recalc();
+}
+
+function removeItem(id){
+  const el = $('ci-'+id);
+  if(!el) return;
+  el.style.opacity='0';
+  el.style.transition='opacity .25s';
+  setTimeout(()=>{ el.remove(); DATA[id].removed=true; recalc(); }, 250);
+}
+
+function clearAll(){
+  if(!confirm('Remove all items from your cart?')) return;
+  Object.keys(DATA).forEach(id=>{ const e=$('ci-'+id); if(e) e.remove(); DATA[id].removed=true; });
+  recalc();
+}
+
+const CODES = {
+  'SPACE20':   { type:'fixed',   v:20,  label:'AED 20 off applied!' },
+  'WELCOME10': { type:'pct',     v:10,  label:'10% off applied!' },
+};
+function applyPromo(){
+  const inp = $('promoIn');
+  const btn = $('promoBtn');
+  const box = $('promoBox');
+  const msg = $('promoMsg');
+  const ico = $('promoIco');
+  const txt = $('promoTxt');
+
+  if(btn.textContent==='Remove'){
+    promo=0; inp.value=''; inp.disabled=false;
+    box.classList.remove('ok'); btn.textContent='Apply'; btn.classList.remove('applied');
+    msg.className='promo-msg'; recalc(); return;
+  }
+  const code = inp.value.trim().toUpperCase();
+  if(!code) return;
+  const sub = Object.values(DATA).filter(d=>!d.removed).reduce((s,d)=>s+d.up*d.qty,0);
+  const c = CODES[code];
+  if(!c){
+    msg.className='promo-msg show err'; ico.textContent='cancel'; txt.textContent='Invalid code.'; return;
+  }
+  promo = c.type==='fixed' ? Math.min(c.v,sub) : parseFloat((sub*c.v/100).toFixed(2));
+  box.classList.add('ok'); btn.textContent='Remove'; btn.classList.add('applied');
+  inp.disabled=true;
+  msg.className='promo-msg show ok'; ico.textContent='check_circle'; txt.textContent=c.label;
+  recalc();
+}
+</script>
+</body>
+</html>
